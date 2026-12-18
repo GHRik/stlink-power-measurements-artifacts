@@ -1,0 +1,83 @@
+[
+  {
+    "host_monotonic_s": 282455.0542988,
+    "tx": "pwr off"
+  },
+  {
+    "rx": "ack pwr off"
+  },
+  {
+    "host_monotonic_s": 282455.0558275,
+    "tx": "temp degc refresh"
+  },
+  {
+    "rx": "ack temp degc refresh 32.5"
+  },
+  {
+    "host_monotonic_s": 282455.0772544,
+    "tx": "pwr vout on"
+  },
+  {
+    "rx": "ack pwr vout on"
+  },
+  {
+    "host_monotonic_s": 282456.0787674,
+    "tx": "calib"
+  },
+  {
+    "rx": "ack calib"
+  },
+  {
+    "host_monotonic_s": 282457.7860684,
+    "tx": "status"
+  },
+  {
+    "rx": "ack status ok"
+  },
+  {
+    "host_monotonic_s": 282457.7870229,
+    "tx": "temp degc refresh"
+  },
+  {
+    "rx": "ack temp degc refresh 32.7"
+  },
+  {
+    "host_monotonic_s": 282457.807937,
+    "tx": "pwr off"
+  },
+  {
+    "rx": "ack pwr off"
+  },
+  {
+    "host_monotonic_s": 282458.809781,
+    "tx": "pwr vout auto"
+  },
+  {
+    "rx": "ack pwr vout auto"
+  },
+  {
+    "host_monotonic_s": 282458.810271,
+    "tx": "pwrend off"
+  },
+  {
+    "rx": "ack pwrend off"
+  },
+  {
+    "host_monotonic_s": 282459.023667,
+    "tx": "start"
+  },
+  {
+    "host_monotonic_s": 282464.0274494,
+    "tx": "stop"
+  },
+  {
+    "host_monotonic_s": 282464.0285622,
+    "tx": "temp degc refresh"
+  },
+  {
+    "rx": "ack stop"
+  },
+  {
+    "rx": "ack temp degc refresh 32.7"
+  }
+]

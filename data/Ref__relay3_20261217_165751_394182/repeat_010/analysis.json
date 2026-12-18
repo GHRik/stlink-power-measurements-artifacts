@@ -1,0 +1,18 @@
+{
+  "configuration": "Ref__relay3",
+  "run": "repeat_010",
+  "directory": "C:\\Users\\P50\\Downloads\\stlink_experiment\\results\\Ref__relay3_20261217_165751_394182\\repeat_010",
+  "voltage_V": 3.3,
+  "sampling_Hz": 10000,
+  "begin_s": 0,
+  "end_s": 5.0,
+  "duration_s": 5.0,
+  "samples": 50000,
+  "mean_current_mA": 19.38481476,
+  "min_current_mA": 2.004,
+  "max_current_mA": 25.86,
+  "stlink_api_max_current_mA": 25.8,
+  "within_run_sd_mA": 1.968571818752431,
+  "mean_power_mW": 63.969888708,
+  "energy_estimate_J": 0.31984944354
+}

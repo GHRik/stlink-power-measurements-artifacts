@@ -1,0 +1,18 @@
+{
+  "configuration": "XS_TurnOff_A1_relay3",
+  "run": "repeat_010",
+  "directory": "C:\\Users\\P50\\Downloads\\stlink_experiment\\results\\XS_TurnOff_A1_relay3_20261217_161539_024593\\repeat_010",
+  "voltage_V": 3.3,
+  "sampling_Hz": 10000,
+  "begin_s": 0,
+  "end_s": 5.0,
+  "duration_s": 5.0,
+  "samples": 50000,
+  "mean_current_mA": 19.40424118,
+  "min_current_mA": 2.025,
+  "max_current_mA": 25.82,
+  "stlink_api_max_current_mA": 25.8,
+  "within_run_sd_mA": 1.968453696059747,
+  "mean_power_mW": 64.033995894,
+  "energy_estimate_J": 0.32016997947
+}

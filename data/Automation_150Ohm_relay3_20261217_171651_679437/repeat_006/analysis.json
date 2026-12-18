@@ -1,0 +1,18 @@
+{
+  "configuration": "Automation_150Ohm_relay3",
+  "run": "repeat_006",
+  "directory": "C:\\Users\\P50\\Downloads\\stlink_experiment\\results\\Automation_150Ohm_relay3_20261217_171651_679437\\repeat_006",
+  "voltage_V": 3.3,
+  "sampling_Hz": 10000,
+  "begin_s": 0,
+  "end_s": 5.0,
+  "duration_s": 5.0,
+  "samples": 50000,
+  "mean_current_mA": 22.407928,
+  "min_current_mA": 22.35,
+  "max_current_mA": 22.43,
+  "stlink_api_max_current_mA": 22.4,
+  "within_run_sd_mA": 0.01994880385124594,
+  "mean_power_mW": 73.94616239999999,
+  "energy_estimate_J": 0.3697308119999999
+}

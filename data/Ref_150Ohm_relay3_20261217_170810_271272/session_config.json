@@ -1,0 +1,128 @@
+{
+  "identity": {
+    "whoami": "ack STLINK-V3PWR 003B003D3533511639383331",
+    "version": "ack version: V3PWR V4.J7.B3.P6",
+    "apiver": "ack apiver: 1"
+  },
+  "commands": [
+    {
+      "host_monotonic_s": 281631.0454835,
+      "tx": "stop"
+    },
+    {
+      "host_monotonic_s": 281632.1345325,
+      "tx": "status"
+    },
+    {
+      "rx": "ack status error: STOP not executed because ACQUISITION system is not running"
+    },
+    {
+      "host_monotonic_s": 281632.1357413,
+      "tx": "whoami"
+    },
+    {
+      "rx": "ack STLINK-V3PWR 003B003D3533511639383331"
+    },
+    {
+      "host_monotonic_s": 281632.1366187,
+      "tx": "version"
+    },
+    {
+      "rx": "ack version: V3PWR V4.J7.B3.P6"
+    },
+    {
+      "host_monotonic_s": 281632.1375234,
+      "tx": "apiver"
+    },
+    {
+      "rx": "ack apiver: 1"
+    },
+    {
+      "host_monotonic_s": 281632.1385502,
+      "tx": "htc"
+    },
+    {
+      "rx": "ack htc"
+    },
+    {
+      "host_monotonic_s": 281632.1393334,
+      "tx": "pwr off"
+    },
+    {
+      "rx": "ack pwr off"
+    },
+    {
+      "host_monotonic_s": 281632.1413396,
+      "tx": "volt vout 3300m"
+    },
+    {
+      "rx": "ack volt vout 3300m"
+    },
+    {
+      "host_monotonic_s": 281632.1422193,
+      "tx": "format ascii_dec"
+    },
+    {
+      "rx": "ack format ascii_dec"
+    },
+    {
+      "host_monotonic_s": 281632.1428894,
+      "tx": "freq 10000"
+    },
+    {
+      "rx": "ack freq 10000"
+    },
+    {
+      "host_monotonic_s": 281632.1439296,
+      "tx": "output current"
+    },
+    {
+      "rx": "ack output current"
+    },
+    {
+      "host_monotonic_s": 281632.144557,
+      "tx": "acqtime inf"
+    },
+    {
+      "rx": "ack acqtime inf"
+    },
+    {
+      "host_monotonic_s": 281632.1451769,
+      "tx": "trigsrc sw"
+    },
+    {
+      "rx": "ack trigsrc sw"
+    },
+    {
+      "host_monotonic_s": 281632.1457195,
+      "tx": "trigdelay 3m"
+    },
+    {
+      "rx": "ack trigdelay 3m"
+    },
+    {
+      "host_monotonic_s": 281632.1463177,
+      "tx": "status"
+    },
+    {
+      "rx": "ack status ok"
+    }
+  ],
+  "arguments": {
+    "action": "capture",
+    "port": "COM18",
+    "name": "Ref_150Ohm_relay3",
+    "repeats": 10,
+    "exact_name": false,
+    "seconds": 5.0,
+    "hz": 10000,
+    "trigger_delay_ms": 3,
+    "voltage": 3.3,
+    "off_seconds": 1,
+    "warmup_seconds": 180.0,
+    "out": "results",
+    "controller": null,
+    "notes": ""
+  },
+  "source": "https://www.st.com/resource/en/user_manual/um3291-getting-started-with-stlinkv3pwr-firmware-stmicroelectronics.pdf"
+}

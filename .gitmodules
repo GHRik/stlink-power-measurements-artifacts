@@ -1,0 +1,3 @@
+[submodule "stlink-power-measurements"]
+	path = stlink-power-measurements
+	url = https://github.com/GHRik/stlink-power-measurements.git
