@@ -10,6 +10,7 @@ The repository contains seven capture sessions and one saved comparison for the 
 
 - [`data/`](data/) contains the capture sessions and saved Pico 2 W comparison. See [`data/README.md`](data/README.md) for a description of each folder.
 - [`data/SHA256SUMS.csv`](data/SHA256SUMS.csv) lists checksums and file sizes for the supplied data files.
+- [`CITATION.cff`](CITATION.cff) provides citation metadata for the archived dataset.
 - [`stlink-power-measurements/`](stlink-power-measurements/) contains the measurement software as a Git submodule pinned to a specific commit.
 
 ## Get the files
@@ -104,4 +105,6 @@ The capture sessions will appear in the **Results** gallery. Select the Pico 2 W
 
 Capture settings are recorded in each session's `session_config.json` and each repeat's `metadata.json`. The sessions use 3.3 V, 10 kHz sampling, ten 5 s runs, a 3 ms trigger delay, and a 3 min warm-up. Consult the per-run metadata when reproducing or interpreting a measurement.
 
-The experimental data and documentation in this repository are licensed under MIT (see [LICENSE](LICENSE)). The software submodule is also MIT-licensed; see its LICENSE.txt. An archived snapshot is available at [Zenodo DOI 10.5281/zenodo.25381169](https://doi.org/10.5281/zenodo.25381169).
+The experimental data and documentation in this repository are licensed under MIT (see [LICENSE](LICENSE)). The software submodule is also MIT-licensed; see its LICENSE.txt. For this dataset and reproduction guide, cite the archived record at [Zenodo DOI 10.5281/zenodo.25381169](https://doi.org/10.5281/zenodo.25381169). The citation metadata is also provided in [`CITATION.cff`](CITATION.cff).
+
+
