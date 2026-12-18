@@ -1,6 +1,6 @@
 ﻿# Data directory guide
 
-This folder contains the measurements used for the fixed-load relay-path comparison and the Raspberry Pi Pico 2 W USB-ground experiment. Original session folder names are retained to match the saved metadata and paper figures.
+This folder contains the measurements used for the fixed-load relay-path comparison and the Raspberry Pi Pico 2 W USB-ground experiment. Original session folder names are retained to match the saved metadata and plots.
 
 ## Capture sessions and comparison
 
@@ -24,3 +24,4 @@ The capture settings are 3.3 V, 10 kHz, ten 5 s runs, a 3 ms trigger delay, and 
 The saved comparison folder contains `summary.json` with the selected sessions and repeat-level statistics, `view.json` with plot limits, and PNG/SVG plots of the comparison traces and summary statistics. In the GUI, the same comparison can be recreated by selecting the five Pico 2 W capture sessions in the Results gallery and choosing **Compare selected**.
 
 `SHA256SUMS.csv` lists a SHA-256 checksum and file size for every supplied source data file. It does not include itself.
+
