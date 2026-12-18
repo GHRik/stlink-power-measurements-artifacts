@@ -34,12 +34,37 @@ Rebuild a session report from its saved samples without connecting to an STLINK-
 stlink-measure analyze --root "data/XS_TurnOff_A1_relay3_20261217_161539_024593"
 ```
 
-Replace the path with any capture-session directory under `data/`. The command may refresh report and plot files inside that session. Run it on a copy if you need to preserve the checked-in outputs unchanged. The saved comparison directory contains the comparison inputs and outputs; use the desktop GUI's comparison view to inspect or recreate a comparison.
+Replace the path with any capture-session directory under `data/`. The command may refresh report and plot files inside that session. Run it on a copy if you need to preserve the checked-in outputs unchanged.
+
+## Browse the captures in the desktop GUI
+
+The GUI reads saved result folders from the `results/` directory in the software repository. Copy the seven capture-session folders from this repository's `data/` directory into `stlink-power-measurements/results/`. The saved `comparison_...` folder contains comparison exports, not a capture session, and is not needed for the GUI gallery.
+
+From this repository's root, run:
+
+```powershell
+$results = ".\stlink-power-measurements\results"
+New-Item -ItemType Directory -Force -Path $results | Out-Null
+Get-ChildItem .\data -Directory |
+  Where-Object { $_.Name -ne "comparison_20261217_182736_188637" } |
+  Copy-Item -Destination $results -Recurse -Force
+```
+
+Then install and launch the GUI from the submodule:
+
+```powershell
+cd .\stlink-power-measurements
+python -m pip install -e ".[gui]"
+stlink-gui
+```
+
+The seven sessions will appear in the Results gallery. To compare the Pico 2 W conditions, select their result cards and use the GUI's comparison control.
 
 ## Data integrity and publication
 
 The capture folders are copied from the original `C:\Users\P50\Desktop\XD` directory with their contents unchanged. Their `session_config.json` and per-repeat `metadata.json` files document the settings and instrument responses. The comparison directory records the five Pico 2 W conditions and their selected runs.
 
-Before public release, choose and add an explicit license for the dataset. The copied metadata also contains the STLINK-V3PWR device identifier and the original host serial-port label. Review whether to retain or redact those identifiers in a public release. No DOI has been minted for this repository yet.
+This public repository does not yet assign a separate license to the dataset. Add a data license if you intend to grant reuse rights. The copied metadata includes the STLINK-V3PWR device identifier and original host serial-port label. No archival DOI has been minted for this repository yet.
+
 
 
