@@ -1,46 +1,53 @@
-﻿# STLINK Power Measurements: Reproducibility Data
+﻿# Experimental Data and Reproduction Guide
 
-Raw measurement sessions and comparison outputs for the experiments reported in the accompanying paper. This repository keeps the original session directory names and files so that the published summaries can be inspected and regenerated with the measurement software.
+This repository provides the measurement data and software needed to inspect and reproduce the experiments reported in **“An Open-Source Low-Cost Testbed for Evaluating USB Ground Effects in Embedded Energy Measurement.”** It accompanies the paper's evaluation of measurement repeatability, relay-path effects, and USB ground coupling in a single-DUT energy-profiling setup.
 
-## Contents
+The repository contains seven capture sessions and one saved comparison for the resistor and Raspberry Pi Pico 2 W experiments. Each session includes repeated measurements, raw samples, instrument metadata, and generated reports. The NodeMCU V3 measurements are available separately from [Zenodo](https://doi.org/10.5281/zenodo.24862301).
 
-- `data/` contains seven STLINK-V3PWR capture sessions and one saved comparison. The raw sample CSVs, binary streams, per-run metadata, session configuration, and generated plots/statistics are retained.
-- `stlink-power-measurements/` is a Git submodule of the open-source measurement software, pinned by this repository to commit `d210afd34962f029db72bc03c851636fd502a5bd`.
-- [`data/README.md`](data/README.md) maps the original session names to the experiments and lists the capture settings.
-- [`data/SHA256SUMS.csv`](data/SHA256SUMS.csv) contains SHA-256 checksums and byte sizes for every copied source file.
+## Repository contents
 
-The NodeMCU V3 dataset is distributed separately at [Zenodo DOI 10.5281/zenodo.24862301](https://doi.org/10.5281/zenodo.24862301); it is not part of the `XD` data folder copied here.
+- [`data/`](data/) contains the capture sessions and the saved Pico 2 W comparison. See [`data/README.md`](data/README.md) for a guide to each folder.
+- [`data/SHA256SUMS.csv`](data/SHA256SUMS.csv) lists the SHA-256 checksum and size of each supplied data file.
+- [`stlink-power-measurements/`](stlink-power-measurements/) is the measurement software, included as a Git submodule at a fixed commit.
 
-## Reanalyze a session
+## Open the results in the desktop GUI
 
-Requirements: Python 3.10 or later and Git. Clone this repository with its submodule:
+### 1. Download the repository and software
 
-```powershell
-git clone --recurse-submodules <repository-url>
+Install [Git](https://git-scm.com/) and [Python 3.10 or later](https://www.python.org/downloads/). Clone this repository with its submodule so the measurement software is downloaded too:
+
+```console
+git clone --recurse-submodules https://github.com/GHRik/stlink-power-measurements-artifacts.git
 cd stlink-power-measurements-artifacts
 ```
 
-Install the CLI from the pinned submodule:
+### 2. Install the GUI
+
+Create a Python virtual environment and activate it. In PowerShell on Windows:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e "./stlink-power-measurements[cli]"
 ```
 
-Rebuild a session report from its saved samples without connecting to an STLINK-V3PWR. For example:
+On macOS or Linux:
 
-```powershell
-stlink-measure analyze --root "data/XS_TurnOff_A1_relay3_20261217_161539_024593"
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-Replace the path with any capture-session directory under `data/`. The command may refresh report and plot files inside that session. Run it on a copy if you need to preserve the checked-in outputs unchanged.
+Install the GUI and its dependencies from the included software repository:
 
-## Browse the captures in the desktop GUI
+```console
+python -m pip install -e "./stlink-power-measurements[gui]"
+```
 
-The GUI reads saved result folders from the `results/` directory in the software repository. Copy the seven capture-session folders from this repository's `data/` directory into `stlink-power-measurements/results/`. The saved `comparison_...` folder contains comparison exports, not a capture session, and is not needed for the GUI gallery.
+### 3. Copy the capture sessions to the software's results folder
 
-From this repository's root, run:
+The GUI finds saved measurements under `stlink-power-measurements/results/`. Copy the seven capture-session folders from `data/` there. The saved `comparison_...` folder contains comparison exports, so it does not need to be copied for the GUI to display the individual sessions.
+
+On Windows, run this from the artifact repository's root directory:
 
 ```powershell
 $results = ".\stlink-power-measurements\results"
@@ -50,21 +57,40 @@ Get-ChildItem .\data -Directory |
   Copy-Item -Destination $results -Recurse -Force
 ```
 
-Then install and launch the GUI from the submodule:
+On macOS or Linux, run:
 
-```powershell
-cd .\stlink-power-measurements
-python -m pip install -e ".[gui]"
+```sh
+mkdir -p stlink-power-measurements/results
+for session in data/*/; do
+  case "$session" in data/comparison_*) continue ;; esac
+  cp -R "${session%/}" stlink-power-measurements/results/
+done
+```
+
+### 4. Launch the GUI and compare sessions
+
+Launch the GUI from the software repository:
+
+```console
+cd stlink-power-measurements
 stlink-gui
 ```
 
-The seven sessions will appear in the Results gallery. To compare the Pico 2 W conditions, select their result cards and use the GUI's comparison control.
+The copied measurement sessions appear in the **Results** gallery. Select the Pico 2 W sessions you want to compare and use **Compare selected**. The saved five-condition comparison is also preserved in `data/comparison_20261217_182736_188637/` for reference.
 
-## Data integrity and publication
+## Reanalyze saved measurements from the command line
 
-The capture folders are copied from the original `C:\Users\P50\Desktop\XD` directory with their contents unchanged. Their `session_config.json` and per-repeat `metadata.json` files document the settings and instrument responses. The comparison directory records the five Pico 2 W conditions and their selected runs.
+The CLI can regenerate a report from saved samples without connecting to an STLINK-V3PWR. From the artifact repository's root, run:
 
-This public repository does not yet assign a separate license to the dataset. Add a data license if you intend to grant reuse rights. The copied metadata includes the STLINK-V3PWR device identifier and original host serial-port label. No archival DOI has been minted for this repository yet.
+```console
+stlink-measure analyze --root "data/XS_TurnOff_A1_relay3_20261217_161539_024593"
+```
 
+Replace the example folder with another capture-session folder under `data/`. The command may update report and plot files in that folder. To preserve the supplied reports, first make a copy of the session.
 
+## Measurement files and settings
+
+The capture settings are recorded in each session's `session_config.json` and each repeat's `metadata.json`. The sessions use 3.3 V, 10 kHz sampling, ten 5 s runs, a 3 ms trigger delay, and a 3 min warm-up. Consult the per-run metadata when reproducing or interpreting a measurement.
+
+The repository does not currently provide a separate data license or an archival DOI. The code remains available in the linked software repository under its own license.
 
