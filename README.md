@@ -1,5 +1,7 @@
 ﻿# Analysis Reproduction
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25381169.svg)](https://doi.org/10.5281/zenodo.25381169)
+
 This repository contains experimental current measurements and the software needed to inspect and reproduce their analysis. The data cover measurement repeatability across firmware states, relay-path effects under a fixed load, and USB-ground effects on a Raspberry Pi Pico 2 W in a single-DUT setup.
 
 The repository contains seven capture sessions and one saved comparison for the fixed-load resistor and Raspberry Pi Pico 2 W experiments. Each capture session includes repeated measurements, raw samples, instrument metadata, and generated reports. The NodeMCU V3 dataset is available separately from [Zenodo](https://doi.org/10.5281/zenodo.24862301).
@@ -102,6 +104,4 @@ The capture sessions will appear in the **Results** gallery. Select the Pico 2 W
 
 Capture settings are recorded in each session's `session_config.json` and each repeat's `metadata.json`. The sessions use 3.3 V, 10 kHz sampling, ten 5 s runs, a 3 ms trigger delay, and a 3 min warm-up. Consult the per-run metadata when reproducing or interpreting a measurement.
 
-This repository does not yet have an archival DOI or a separate data license. The measurement software is available under the license stated in its repository.
-
-
+The experimental data and documentation in this repository are licensed under MIT (see [LICENSE](LICENSE)). The software submodule is also MIT-licensed; see its LICENSE.txt. An archived snapshot is available at [Zenodo DOI 10.5281/zenodo.25381169](https://doi.org/10.5281/zenodo.25381169).
